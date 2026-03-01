@@ -1,0 +1,39 @@
+[project]
+name = "tabify"
+version = "0.1.0"
+description = "Local offline music practice tool — stem separation, analysis, and practice utilities"
+readme = "README.md"
+authors = [
+    { name = "Vamshi Krishna Kodimala", email = "220752054+entm-kris@users.noreply.github.com" }
+]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "typer[all]>=0.12",
+    "loguru>=0.7",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "pydub>=0.25",
+    "pyrubberband>=0.4",
+    "numpy>=1.24,<2.0",
+    "essentia>=2.1b6.dev1389",
+    "madmom",
+    "demucs>=4.0.1",
+    "basic-pitch>=0.4.0",
+    "setuptools<81",
+]
+
+[project.scripts]
+tabify = "tabify.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.9.21,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[tool.uv.sources]
+madmom = { git = "https://github.com/CPJKU/madmom" }
