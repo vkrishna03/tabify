@@ -18,3 +18,14 @@ output/
 
 # ML models
 models/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Playwright
+.playwright-mcp/
+*.png
+
+# Environment
+.env

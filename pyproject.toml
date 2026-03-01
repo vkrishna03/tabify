@@ -20,6 +20,9 @@ dependencies = [
     "demucs>=4.0.1",
     "basic-pitch>=0.4.0",
     "setuptools<81",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
 ]
 
 [project.scripts]

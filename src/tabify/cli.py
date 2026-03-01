@@ -296,6 +296,43 @@ def info(
 
 
 # ---------------------------------------------------------------------------
+# serve
+# ---------------------------------------------------------------------------
+@app.command()
+def serve(
+    host: str = typer.Option("127.0.0.1", "--host", "-H", help="Bind host"),
+    port: int = typer.Option(8000, "--port", "-p", help="Bind port"),
+):
+    """Start the web UI server."""
+    import socket
+
+    import uvicorn
+
+    from tabify.server import app as fastapi_app  # noqa: F811
+
+    def _port_free(h: str, p: int) -> bool:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            try:
+                s.bind((h, p))
+                return True
+            except OSError:
+                return False
+
+    original = port
+    while not _port_free(host, port):
+        port += 1
+        if port > original + 100:
+            console.print(f"[red]No free port found in range {original}–{port}[/red]")
+            raise typer.Exit(1)
+
+    if port != original:
+        console.print(f"[yellow]Port {original} in use, using {port}[/yellow]")
+
+    console.print(f"[bold green]Tabify server[/bold green] → http://{host}:{port}")
+    uvicorn.run(fastapi_app, host=host, port=port)
+
+
+# ---------------------------------------------------------------------------
 # helpers
 # ---------------------------------------------------------------------------
 def _print_analysis(data: dict) -> None:
